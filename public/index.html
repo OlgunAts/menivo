@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Menivo · Menü yönetimi</title>
+    <link rel="icon" href="/brand.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/taste.css" />
+    <link rel="stylesheet" href="/editor.css" />
+    <link rel="stylesheet" href="/mobile.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div
+        style="
+          max-width: 460px;
+          margin: 12vh auto;
+          padding: 28px;
+          font: 16px/1.6 system-ui;
+          color: #123e34;
+          background: #f3f8ef;
+          border-radius: 20px;
+        "
+      >
+        <h1>Menivo</h1>
+        <p id="loading" style="display: none">Menü yükleniyor…</p>
+        <div id="manual">
+          <p>
+            Menivo yerel sunucuyla çalışır. ZIP kullanıyorsanız önce tüm dosyaları bir klasöre çıkarın.
+            Ana klasördeki <b>Menivo.cmd</b> dosyasına çift tıklayın.
+          </p>
+          <a
+            style="
+              display: inline-block;
+              padding: 12px 20px;
+              background: #103e34;
+              color: white;
+              border-radius: 10px;
+              text-decoration: none;
+            "
+            href="http://127.0.0.1:3741/"
+            >Çalışan paneli aç →</a
+          >
+        </div>
+        <noscript>Devam etmek için tarayıcıda JavaScript'i etkinleştirin.</noscript>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="/common.js"></script>
+    <script src="/admin.js"></script>
+    <script src="/edit.js"></script>
+    <script src="/languages.js"></script>
+    <script src="/menu.js"></script>
+    <script src="/taste.js"></script>
+    <script src="/lab.js"></script>
+    <script src="/start.js"></script>
+  </body>
+</html>

@@ -1,0 +1,419 @@
+.languagePanel {
+  margin-bottom: 20px;
+}
+#languageSettings h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#languageSettings button {
+  justify-self: start;
+}
+.languageChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+}
+.languageChoices label {
+  display: flex;
+  flex-direction: row;
+  gap: 11px;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.languageChoices input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.languageChoices label:has(:checked) {
+  background: #f1f8f3;
+  border-color: #97c5ab;
+}
+.languageChoices label:has(:disabled) {
+  cursor: default;
+}
+.languageChoices small {
+  margin-top: 2px;
+  font-weight: 500;
+}
+.menuBar select {
+  width: auto;
+  max-width: 140px;
+  padding-inline: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.menuBar > .row {
+  margin-inline-start: auto;
+  flex-wrap: nowrap;
+}
+#translateStatus:not(:empty),
+.original {
+  background: var(--white);
+  border: 1px solid var(--line);
+  margin-block: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.original summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-block: 6px;
+}
+.cafe :is(.cards, .menu, .cafehead, .item, .between, .offer, .pulse, dialog) {
+  overflow-wrap: anywhere;
+}
+.cafe :is(.item, .between, .cafehead, .offer, .cards article) > * {
+  min-width: 0;
+}
+.cafe dialog button,
+.cafe .pulse button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cafe .cards.list .fav {
+  inset-inline-start: 6px;
+  inset-inline-end: auto;
+  top: 6px;
+}
+.cafe .list .food {
+  flex: none;
+}
+.cafe .menuBar button,
+.cafe .menuBar select,
+.cafe #chips button,
+.cafe .dock button {
+  min-height: 44px;
+}
+.cafe #chips button {
+  flex: none;
+}
+.cafe .cards.list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cafe .menu {
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+.cafe .cafehead .row {
+  flex-wrap: wrap;
+}
+.cafe .dock {
+  flex-wrap: nowrap;
+}
+.cafe .dock button {
+  white-space: normal;
+}
+.cafe .menuBar .circle {
+  width: 44px;
+}
+.cafe .original small {
+  line-height: 1.55;
+}
+.cafe :is(.tasteLaunch, .offer) {
+  text-align: start;
+  white-space: normal;
+}
+[dir='rtl'] .cafe :is(b, h1, h2, strong) {
+  letter-spacing: normal;
+}
+[dir='rtl'] .cafe :is(.tasteLaunch, .offer) > i:last-child {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .cafe .cards.grid .fav {
+  right: auto;
+  left: 8px;
+}
+[dir='rtl'] .cafe .energy b {
+  direction: ltr;
+}
+@media (max-width: 810px) {
+  input:not([type='checkbox'], [type='radio'], [type='file']),
+  textarea,
+  select,
+  #edit :is(input:not([type='checkbox'], [type='radio'], [type='file']), textarea, select) {
+    font-size: 16px;
+  }
+  .cafe dialog button,
+  .auth button,
+  #languageSettings button {
+    min-height: 44px;
+  }
+  .cafe dialog {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .cafe dialog .bare,
+  .cafe .fav {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .cafe .cards b {
+    font-size: 15px;
+  }
+  .cafe .cards p {
+    font-size: 13px;
+  }
+  .cafe .menu button,
+  .cafe .dock button {
+    font-size: 13px;
+  }
+  .cafe .menuBar select {
+    font-size: 16px;
+  }
+  .cafe .menutools {
+    padding-top: 8px;
+  }
+  .cafe .list .food {
+    width: clamp(98px, 29vw, 136px);
+  }
+  .cafe .cards.list section {
+    padding-inline: 12px;
+  }
+  .cafe .list article {
+    padding-inline-start: 7px;
+  }
+  .cafe .list article .fav {
+    top: 10px;
+    inset-inline-start: 10px;
+  }
+  .cafe .cards.list {
+    gap: 10px;
+  }
+  .cafe .menuBar {
+    gap: 6px;
+  }
+  .cafe .menuBar .row {
+    gap: 6px;
+  }
+  .cafe .menuBar button {
+    padding-inline: 10px;
+  }
+  .cafe .menuBar .assistantBtn {
+    max-width: 122px;
+    white-space: normal;
+  }
+  .cafe .cafehead {
+    margin-block: 12px;
+  }
+  .cafe .energy {
+    flex-wrap: wrap;
+  }
+  .cafe .energy b {
+    font-size: 12px;
+  }
+  .cafe .item.between {
+    flex-wrap: wrap;
+  }
+  .cafe .item.between button {
+    margin-inline-start: auto;
+  }
+  .cafe .item .grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .cafe .item .bare {
+    padding: 6px;
+  }
+  .cafe .dock button {
+    width: min(47%, 240px);
+  }
+}
+@media (max-width: 490px) {
+  .languageChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .languageChoices label {
+    padding: 10px;
+    gap: 7px;
+  }
+  .languageChoices label:first-child {
+    grid-column: 1/-1;
+  }
+  #languageSettings button {
+    width: 100%;
+  }
+  @media (max-width: 369px) {
+    .cafe .menuBar:has(select) .assistantBtn {
+      width: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .cafe .menuBar:has(select) .assistantBtn span {
+      display: none;
+    }
+  }
+  .cafe .menu {
+    padding-inline: 12px;
+  }
+  .cafe .cafehead h1 {
+    font-size: 23px;
+  }
+  .cafe .cards .between {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .cafe .menuBar select {
+    max-width: min(116px, calc(100% - 155px));
+    padding-inline: 7px;
+  }
+  .cafe dialog .row button {
+    max-width: 100%;
+  }
+  .cafe .dock button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 359px) {
+  .cafe .cards.grid {
+    grid-template-columns: 1fr;
+  }
+  .cafe .cards.grid .food {
+    max-width: 100%;
+  }
+  .cafe .menuBar select {
+    padding-inline: 7px;
+  }
+  .cafe .list .food {
+    width: 88px;
+  }
+  .cafe .cards.list section {
+    padding: 10px;
+  }
+  .cafe .menuBar .row {
+    gap: 4px;
+  }
+  .languageChoices {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 520px) {
+  .cafe .menutools {
+    position: static;
+  }
+}
+.demoButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.demoButtons button:last-child {
+  grid-column: 1/-1;
+}
+.demoButtons button {
+  white-space: normal;
+  padding-inline: 8px;
+}
+.cafe .cafehead .tableName {
+  background: #ffffff24;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.cafe .cafehead h1 + .row {
+  margin-top: 5px;
+}
+.cafe dialog > label:has(input[name='kitchenNote']) {
+  margin-block: 15px;
+}
+.cafe dialog > .between:first-child {
+  position: sticky;
+  top: -24px;
+  z-index: 3;
+  background: var(--white);
+  padding-block: 8px;
+  margin-top: -8px;
+}
+.cafe dialog .item.between + .shareTool {
+  margin-top: 15px;
+}
+.cafe dialog .item.between {
+  padding-block: 10px;
+}
+.cafe dialog .shareTool {
+  margin-block: 16px;
+}
+.cafe .original details {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.cafe .original details summary {
+  padding: 0;
+  margin: 8px 0 0;
+}
+.cafe .cafehead > span {
+  flex: none;
+}
+@media (max-width: 560px) {
+  .cafe dialog > .between:first-child {
+    top: -17px;
+  }
+  .cafe dialog .detail {
+    width: 100%;
+    max-width: 260px;
+    margin-inline: auto;
+    border-radius: 16px;
+  }
+  .cafe .menuBar .assistantBtn {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  .cafe .menuBar .assistantBtn span {
+    line-height: 1.15;
+  }
+  .cafe .menuBar select {
+    max-width: 110px;
+  }
+  .cafe .menuBar button {
+    min-height: 44px;
+  }
+  .cafe dialog > .between:first-child {
+    padding-top: 6px;
+    margin-bottom: 8px;
+  }
+  .cafe .cafehead span {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 359px) {
+  .demoButtons {
+    grid-template-columns: 1fr;
+  }
+}
+.cafe dialog .item.between:has(button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.cafe dialog .item.between button {
+  max-width: 128px;
+}
+.cafe dialog .item.between b {
+  line-height: 1.5;
+}
+.cafe .menuBar .assistantBtn {
+  padding-block: 6px;
+}
+.cafe .original {
+  margin-bottom: 12px;
+}
+.cafe dialog .detail {
+  max-width: min(100%, 36dvh);
+}
+@media (max-width: 560px) {
+  .cafe .menuBar .assistantBtn {
+    max-width: 129px;
+  }
+  .cafe dialog .detail {
+    max-width: min(100%, 27dvh);
+  }
+}

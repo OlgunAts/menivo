@@ -1,0 +1,282 @@
+.energy,
+.labEntry,
+.savedPlan,
+.pulse > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.energy {
+  color: #965320;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 7px 0 3px;
+  flex-wrap: wrap;
+}
+.energy b,
+.cards .energy b {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 760;
+}
+.energy.expanded {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff1df;
+  color: #80430e;
+  margin: 12px 0;
+}
+.energy.expanded b {
+  font-size: 16px;
+}
+.energy.expanded span {
+  margin-inline-start: auto;
+  font-size: 12px;
+}
+.dark .energy:not(.expanded) {
+  color: #ffc57b;
+}
+.cards p {
+  margin: 6px 0 12px;
+}
+.senseEdit {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 12px;
+}
+.senseEdit details {
+  border: 0;
+  padding: 10px 0 0;
+}
+#bandHint .energy {
+  padding: 0;
+  background: none;
+  margin-top: 0;
+}
+.tasteLaunch {
+  width: 100%;
+  border: 0;
+  display: flex;
+  gap: 15px;
+  border-radius: 17px;
+  padding: 14px 18px;
+  text-align: start;
+  color: #213c2d;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(105deg, #dbfba2, #e8f8c6 56%, #ffda98);
+}
+.tasteLaunch:after,
+.tasteLaunch:before {
+  position: absolute;
+  content: '';
+  width: 290px;
+  height: 120px;
+  inset-inline-end: -60px;
+  top: -78px;
+  border: 1px solid #80520838;
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  box-shadow:
+    0 0 0 8px #fffcdf59,
+    0 0 0 9px #80520822,
+    0 0 0 18px #fffcdf57,
+    0 0 0 19px #80520822;
+  z-index: -1;
+}
+.tasteLaunch:before {
+  top: 42px;
+  inset-inline-end: 38px;
+  transform: rotate(31deg);
+  width: 120px;
+}
+.tasteLaunch > span + span {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 550;
+}
+.tasteLaunch strong {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.orbit {
+  width: 46px;
+  height: 46px;
+  background: #173f35;
+  color: #d6fc95;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.savedPlan {
+  padding: 13px 8px 3px;
+  font-weight: 700;
+}
+.ticket {
+  padding: 20px;
+  background: #faf6e9;
+  color: #1e4035;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.ticket small {
+  color: #647069;
+  font-size: 11px;
+}
+.ticket > .between:first-child {
+  border-bottom: 1px dashed #b8bfb1;
+  padding-bottom: 13px;
+}
+.ticket .item {
+  gap: 10px;
+}
+.ticket .amount {
+  padding: 14px 0 5px;
+  font-size: 18px;
+}
+.ticket details {
+  margin: 16px 0;
+  border: 1px dashed #b8bfb1;
+}
+.planbuttons {
+  justify-content: center;
+  margin: 12px auto;
+}
+.ticket .energy {
+  color: #915626 !important;
+}
+.labEntry {
+  padding: 16px 21px;
+  background: linear-gradient(105deg, #e6f6d6, #fff5d9);
+  border: 1px solid #dfe9d6;
+  gap: 14px;
+  margin-top: 18px;
+  border-radius: 16px;
+  color: #143d31;
+}
+.labEntry small {
+  color: #48604b;
+}
+.pulse {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  margin-top: 12px;
+}
+.pulse > .row {
+  margin: 12px 0 6px;
+}
+.pulse button {
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.result {
+  margin-top: 11px;
+  overflow-wrap: anywhere;
+}
+.result progress {
+  accent-color: #3b9768;
+  width: 100%;
+  height: 9px;
+}
+.result span {
+  white-space: nowrap;
+}
+.result + small {
+  margin-bottom: 12px;
+}
+.budgetBox {
+  display: grid;
+  gap: 14px;
+}
+.quickBudget {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.quickBudget button {
+  padding: 8px 4px;
+  min-height: 34px;
+}
+.offer {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  display: flex;
+  text-align: start;
+  white-space: normal;
+  padding: 12px 0;
+  gap: 12px;
+}
+.offer span:not(.grow) {
+  white-space: nowrap;
+  text-align: end;
+}
+.offer b {
+  font-size: 15px;
+}
+.offer .pic {
+  width: 48px;
+  height: 48px;
+}
+.offer small {
+  font-size: 11px;
+}
+.budgetBox #limit {
+  font-size: 18px;
+  font-weight: 720;
+}
+#howMany {
+  text-align: center;
+  width: 20px;
+  font-size: 17px;
+}
+@media (max-width: 560px) {
+  .planbuttons {
+    gap: 6px;
+  }
+  .planbuttons button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .ticket {
+    padding: 12px;
+  }
+  .cards .energy b {
+    font-size: 12px;
+  }
+  .menu .tasteLaunch {
+    padding: 10px 15px;
+  }
+  .tasteLaunch strong {
+    font-size: 15px;
+  }
+}
+.shareTool .row {
+  gap: 5px;
+}
+.shareTool button {
+  font-size: 12px;
+  padding: 6px 9px;
+  min-height: 31px;
+}
+.shareTool b {
+  font-size: 13px;
+}
+.shareTool .between {
+  flex-wrap: wrap;
+}
+.shareTool small {
+  margin-top: 9px;
+  line-height: 1.6;
+}
+.tasteLaunch > span + span {
+  white-space: normal;
+}

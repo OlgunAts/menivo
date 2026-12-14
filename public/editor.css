@@ -1,0 +1,720 @@
+/* Keep only the fields scrollable, with a separate title and action bar. */
+dialog.productEditor[open] {
+  --pad: 26px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  width: min(94vw, 660px);
+  max-height: 94dvh;
+  overflow: hidden;
+  color: #17352d;
+}
+.productEditor > .between {
+  margin: 0;
+  padding: 15px var(--pad) 12px;
+  flex: none;
+}
+.productEditor > .between h2 {
+  font-size: 21px;
+}
+.productEditor > .between button {
+  border-radius: 50%;
+  background: #f2f6f3;
+  width: 36px;
+  min-height: 36px;
+}
+#edit {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  gap: 0;
+}
+#edit [hidden] {
+  display: none !important;
+}
+#edit * {
+  min-width: 0;
+}
+#edit .editSteps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 var(--pad);
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.editSteps button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: #75837d;
+  min-height: 48px;
+  padding: 5px 0 12px;
+  font-size: 14px;
+}
+.editSteps span {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: #eef2ef;
+  color: #5c7269;
+  font-size: 12px;
+}
+.editSteps [aria-pressed='true'] {
+  border-color: #1b7857;
+  color: #13523f;
+}
+.editSteps [aria-pressed='true'] span {
+  background: #145e46;
+  color: white;
+}
+.editScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #ccd9d2 transparent;
+  min-height: 0;
+}
+.editScroll > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px var(--pad);
+}
+#edit label {
+  font-size: 13px;
+  gap: 7px;
+}
+#edit input:not([type='checkbox']),
+#edit select,
+#edit textarea {
+  width: 100%;
+  border-color: #d8e3dd;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+  padding: 10px 12px;
+  line-height: 1.4;
+}
+#edit input:not([type='checkbox']),
+#edit select {
+  height: 43px;
+}
+#edit textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+#edit .pair {
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+}
+#edit input:focus,
+#edit textarea:focus,
+#edit select:focus {
+  outline: 2px solid #9acfb8;
+  outline-offset: 0;
+}
+#edit input[type='checkbox'] {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+}
+#edit .tick {
+  cursor: pointer;
+  font-weight: 600;
+  align-items: center;
+  line-height: 1.45;
+}
+#edit .photoBlock {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: #f6f8f6;
+  border: 1px solid #e6ebe6;
+  border-radius: 15px;
+}
+#edit #shot,
+#edit #shot .pic {
+  width: 102px;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#edit #shot {
+  background: white;
+  outline: 1.5px dashed #b5cfc2;
+  outline-offset: -2px;
+  color: #437767;
+}
+#edit .photoText {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+}
+#edit .photoText .row {
+  gap: 7px;
+}
+#edit .photoText button {
+  font-size: 12px;
+  padding: 7px 11px;
+  min-height: 34px;
+}
+#edit .photoText .tick {
+  font-size: 12px;
+  color: #566961;
+}
+#edit .photoText .bare {
+  padding: 5px;
+  color: #9e4434;
+}
+#edit .writeBox {
+  border-radius: 14px;
+  background: #eff7ee;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+#edit .writeBox label {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+#edit .writeBox small {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 550;
+}
+#edit .writeBox textarea {
+  grid-column: 1/-1;
+}
+#edit .makeCopy {
+  border: 1px solid #c9dfcd;
+  color: #175338;
+  background: white;
+  white-space: normal;
+}
+#edit #hint {
+  text-align: center;
+  color: #577362;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.editActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--pad);
+  border-top: 1px solid var(--line);
+  background: white;
+  flex: none;
+}
+#edit .editActions button {
+  height: 43px;
+  padding-inline: 19px;
+}
+#edit .editActions .primary {
+  min-width: 135px;
+}
+#edit .nextEdit {
+  flex-direction: row-reverse;
+}
+#edit[data-step='0'] :is(.saveEdit, .draftEdit, .finishEdit),
+#edit[data-step='1'] :is(.nextEdit, .cancelEdit, .finishEdit),
+#edit[data-step='2'] .editActions button:not(.finishEdit) {
+  display: none;
+}
+#edit .finishEdit {
+  width: 100%;
+}
+.editError {
+  background: #fff0e7;
+  color: #913f1b;
+  padding: 10px var(--pad);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-height: 15dvh;
+  overflow: auto;
+}
+#productSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f5f8f6;
+  border-radius: 13px;
+}
+#productSummary .pic {
+  width: 44px;
+  height: 44px;
+}
+#edit .approval {
+  background: #edf6ef;
+  border-radius: 11px;
+  padding: 13px;
+}
+#edit .switches {
+  display: flex;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+#edit .extras {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+#edit details {
+  border-radius: 12px;
+  background: #fff;
+  padding: 13px;
+}
+#edit summary {
+  font-size: 13px;
+}
+#edit .senseEdit {
+  padding: 0;
+  background: none;
+}
+#edit .senseEdit details {
+  border: 1px solid var(--line);
+}
+#edit #bandHint .energy {
+  background: #fff4e4;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+#bandHint small {
+  margin: 0 0 10px;
+}
+#edit .sizeRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 34px;
+  align-items: end;
+  gap: 8px;
+  margin: 10px 0;
+}
+#edit .nutri {
+  grid-template-columns: 2fr repeat(5, minmax(0, 1fr)) 30px;
+  gap: 7px;
+}
+#edit .nutri label {
+  font-size: 11px;
+}
+#edit .nutri input:not([type='checkbox']) {
+  padding: 8px 5px;
+  height: 38px;
+  font-size: 13px;
+}
+#edit .nutri input[type='number'] {
+  appearance: textfield;
+}
+#edit .nutri input::-webkit-inner-spin-button {
+  appearance: none;
+}
+#edit .nutri button {
+  color: #9e4434;
+}
+#edit .nutri button,
+#edit .sizeRow button {
+  padding: 4px;
+}
+#edit #sum {
+  color: #165342;
+  font-weight: 720;
+}
+#edit .row button {
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  dialog.productEditor[open] {
+    --pad: 17px;
+    max-width: 100vw;
+    max-height: 97dvh;
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .productEditor > .between {
+    padding-block: 12px 6px;
+  }
+  .productEditor > .between h2 {
+    font-size: 19px;
+  }
+  .editScroll > section {
+    gap: 13px;
+    padding-block: 15px;
+  }
+  #edit .editSteps {
+    gap: 8px;
+  }
+  .editSteps button {
+    font-size: 12px;
+    gap: 6px;
+    min-height: 42px;
+    padding-bottom: 9px;
+  }
+  .editSteps span {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+  #edit .photoBlock {
+    padding: 12px;
+    gap: 12px;
+  }
+  #edit #shot,
+  #edit #shot .pic {
+    width: 79px;
+  }
+  #edit .pair {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  #edit .photoText button {
+    padding: 6px 9px;
+  }
+  #edit .photoText .tick {
+    font-size: 11px;
+  }
+  #edit .writeBox {
+    padding: 12px;
+  }
+  #edit .switches {
+    gap: 10px 14px;
+  }
+  #edit .switches label {
+    font-size: 12px;
+  }
+  .editActions {
+    padding: 11px var(--pad) max(11px, env(safe-area-inset-bottom));
+  }
+  #edit .editActions button {
+    padding-inline: 12px;
+  }
+  #edit .nutri {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: #f4f7f4;
+    border-radius: 11px;
+    padding: 10px;
+  }
+  #edit .nutri label:first-child {
+    grid-column: span 2;
+  }
+  #edit .nutri button {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    width: 32px;
+  }
+  #edit .nutri label {
+    font-size: 10px;
+  }
+  #edit .senseEdit .pair {
+    grid-template-columns: 1fr;
+  }
+  #edit .energy.expanded span {
+    margin-inline-start: 0;
+  }
+}
+@media (max-width: 360px) {
+  dialog.productEditor[open] {
+    --pad: 12px;
+  }
+  #edit .photoBlock {
+    padding: 10px;
+    gap: 10px;
+  }
+  #edit #shot,
+  #edit #shot .pic {
+    width: 65px;
+  }
+  .editSteps button {
+    font-size: 11px;
+  }
+  #edit .photoText .row {
+    gap: 3px;
+  }
+}
+#edit .writeBox p {
+  text-align: start;
+}
+#edit #reviewStep {
+  gap: 12px;
+  padding-top: 12px;
+}
+.previewTitle,
+.checks h3,
+.allergyPicks,
+.copyArea,
+.checks,
+.extras > .settingsRow {
+  display: flex;
+  gap: 8px;
+}
+.previewTitle {
+  align-items: center;
+  color: #52695d;
+  font-size: 13px;
+  font-weight: 700;
+}
+.previewTitle button {
+  margin-left: auto;
+}
+#edit :is(.previewTitle, .copyArea) button {
+  min-height: 30px;
+  padding: 4px;
+  color: #146443;
+  font-size: 12px;
+}
+#edit #productSummary {
+  align-items: center;
+  background: linear-gradient(110deg, #f1f6ee, #f7faf6);
+  padding: 16px;
+  border: 1px solid #e2ebe0;
+  gap: 16px;
+}
+#edit #productSummary .pic {
+  width: 86px;
+  height: 86px;
+}
+#productSummary b {
+  font-size: 17px;
+}
+#productSummary strong {
+  font-size: 16px;
+  white-space: nowrap;
+  color: #12513d;
+}
+#productSummary .between {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#productSummary p {
+  font-size: 13px;
+  color: #4a6156;
+  margin: 5px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#previewEnergy,
+#previewFlags {
+  font-size: 12px;
+  color: #93461d;
+  font-weight: 750;
+}
+.copyArea,
+.checks {
+  flex-direction: column;
+}
+.copyArea {
+  margin-top: -10px;
+  align-items: start;
+}
+#copyEdit {
+  width: 100%;
+}
+.checks {
+  gap: 11px;
+}
+.checks h3 {
+  margin: 0;
+  font-size: 17px;
+}
+#checkPrompt {
+  margin-top: -7px;
+}
+#edit .checks p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+#edit .allergyPicks {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -4px;
+}
+#edit .allergyPicks .chip {
+  min-height: 31px;
+  font-size: 12px;
+  border-radius: 17px;
+  gap: 4px;
+  padding: 5px 10px;
+  color: #466054;
+}
+#edit .chip i {
+  width: 14px;
+  height: 14px;
+}
+#edit .chip[aria-pressed='true'] {
+  background: #e2f4e7;
+  border-color: #97caa6;
+  color: #0b5835;
+}
+#edit .approval {
+  padding: 12px;
+  background: #f3f7f4;
+}
+#edit .approval:has(:checked) {
+  background: #e2f4e7;
+  color: #174e34;
+}
+#edit .moreSettings {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+  gap: 12px;
+  padding: 12px 14px;
+}
+#edit .moreSettings span {
+  flex: 1;
+}
+#edit .moreSettings small {
+  font-size: 11px;
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+#edit .moreSettings i {
+  color: #466b59;
+}
+#edit .extras > details > summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 14px;
+}
+#edit .extras summary small {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+}
+#edit .extras > details > summary:after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: solid #446156;
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 4px 3px auto;
+}
+#edit .extras > details > summary small + * {
+  margin-left: 0;
+}
+#edit .extras > details > summary:has(small):after {
+  margin-left: 3px;
+}
+#edit .extras > details[open] > summary:after {
+  transform: rotate(225deg);
+}
+#edit .extras > details[open] {
+  border-color: #9bc6ac;
+}
+#edit .senseEdit {
+  display: grid;
+  gap: 12px;
+}
+#edit #bandHint .energy {
+  margin: 0 0 7px;
+}
+#edit #recipe {
+  background: #f7f9f7;
+}
+#edit .editActions .saveEdit {
+  background: #10533e;
+}
+#edit .draftEdit {
+  background: white;
+  color: #375549;
+}
+@media (max-width: 620px) {
+  #edit #productSummary {
+    padding: 12px;
+    gap: 11px;
+  }
+  #edit #productSummary .pic {
+    width: 65px;
+    height: 65px;
+  }
+  #productSummary b,
+  #productSummary strong {
+    font-size: 14px;
+  }
+  #productSummary p {
+    font-size: 12px;
+  }
+  #edit #reviewStep {
+    gap: 10px;
+  }
+  #edit .checks {
+    gap: 9px;
+  }
+  #edit .allergyPicks {
+    gap: 5px;
+  }
+  #edit .allergyPicks .chip {
+    padding: 5px 8px;
+  }
+  #edit .moreSettings > small {
+    display: none;
+  }
+  #edit .editActions button {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  #edit .editActions {
+    gap: 6px;
+  }
+  #edit .editActions .primary {
+    min-width: 0;
+  }
+  #edit .editActions .saveEdit {
+    flex: 1;
+    max-width: 205px;
+  }
+  #edit .editActions .draftEdit {
+    flex: 1;
+    max-width: 165px;
+  }
+  #edit .editActions .saveEdit i {
+    display: none;
+  }
+}
+.draftHelp {
+  font-size: 11.5px;
+  text-align: center;
+  padding: 8px 0 0;
+  color: #617168;
+  border-top: 1px solid var(--line);
+}
+#edit:not([data-step='1']) .draftHelp {
+  display: none;
+}
+#edit[data-step='1'] .draftHelp + .editActions {
+  border-top: none;
+  padding-top: 8px;
+}
+@media (max-width: 420px) {
+  #edit .previewTitle button {
+    font-size: 11px;
+  }
+  #edit .previewTitle {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #edit .allergyPicks .chip {
+    font-size: 11px;
+    padding: 4px 6px;
+    gap: 2px;
+  }
+  #edit .checks {
+    gap: 8px;
+  }
+}
