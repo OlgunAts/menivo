@@ -10,7 +10,7 @@
 
 Menivo ile ürünlerinizi Türkçe girin, menünün hangi dillerde açılacağını seçin ve her masa için bir QR kod oluşturun. Müşteriler uygulama yüklemeden menüyü inceleyebilir, bütçelerine göre yemek seçebilir ve masadan sipariş verebilir. Fiyat değiştiğinde aynı QR kodu kullanmaya devam edebilirsiniz.
 
-Kendi bilgisayarınızda veya sunucunuzda çalışır. **Temel menü, sipariş ve yerel çeviri için API anahtarı gerekmez.** Yönetim paneli Türkçedir.
+**Kendi kurulumunuzda süresiz ve ücretsiz kullanabilirsiniz.** Abonelik, aktivasyon ve ürün sayısı kotası yoktur. **Temel menü, sipariş ve yerel çeviri için API anahtarı gerekmez.** Yönetim paneli Türkçedir.
 
 | Restoran menüsü | Ürün önizlemesi | Bütçeye göre öneriler |
 | :---: | :---: | :---: |
@@ -67,14 +67,14 @@ npm run models
 
 Dört dilin dosyaları yaklaşık 147 MB yer kaplar. Telefonlara model dosyaları gönderilmez.
 
-**OpenAI** anahtarıyla açıklama ve reçete taslağı, fotoğraf işleme, PDF veya görselden menü aktarımı açılabilir. **Stripe** entegrasyonu, işletme paketlerinin ödemesi içindir. Masa siparişleri ödeme almaz.
+**OpenAI** anahtarıyla açıklama ve reçete taslağı, fotoğraf işleme, PDF veya görselden menü aktarımı açılabilir. Bu isteğe bağlı dış hizmetler kendi kullanım ücretlerine tabidir. Masa siparişleri ödeme almaz.
 
 <br clear="right">
 
 ## Kurulumdan önce bilinmesi gerekenler
 
 - **Demo modunda parolasız yönetim erişimi vardır.** Demoyu internete açmayın. Telefonla gerçek QR kullanımı için ayrı bir canlı kurulum, HTTPS ve doğru `BASE_URL` gerekir. [Sunucu ayarlarını okuyun](docs/KURULUM.md).
-- Yazılım kendi sunucunuzda çalışır. Yeni işletme hesaplarına uygulama içinde 14 günlük süre atanır. Kendi kurulumunuzda **Platform → Düzenle → Bitiş** alanından süreyi yönetebilirsiniz. Stripe kurulumu zorunlu değildir.
+- **Önceki sürümden geçiş** için verileri yedekleyip [güncelleme adımlarını](docs/KURULUM.md) izleyin. Daha önce süresi dolmuş hesaplar aynı veritabanıyla açılır. Yöneticinin elle askıya aldığı işletmeler kapalı kalır.
 - Örnek fotoğraflar yapay zekâyla hazırlanmıştır. Demo istatistikleri ve tarifleri temsilidir. Çevirileri, kalori tahminlerini ve özellikle alerjenleri işletmenin gerçek reçetesiyle doğrulayın.
 - Veriler SQLite içinde, yüklenen fotoğraflar `data/img/` altında tutulur. Güncellemeden önce sunucuyu durdurup `data/` klasörünü yedekleyin.
 
@@ -89,9 +89,10 @@ Sunucu Node.js 24, Express ve SQLite kullanır. Ön yüz HTML, CSS ve JavaScript
 | `npm test` | Panel, sipariş, roller, geçmiş, Excel ve örnek dış servis yanıtlarını sınar |
 | `npm run test:editor` | Ürün ekleme, fotoğraf, reçete, fiyat ve taslak akışını sınar |
 | `npm run test:mobile` | Dil seçimi, sağdan sola görünüm, sepet ve mobil yerleşimi sınar |
-| `npm run test:all` | Dil hazırlığı ve üç test grubunu sırayla çalıştırır |
+| `npm run test:access` | Süresi dolmuş eski hesapları, yeni kayıtları ve 3.001 ürünle kaydetmeyi sınar |
+| `npm run test:all` | Dil hazırlığı ve dört test grubunu sırayla çalıştırır |
 
-Tarayıcı testleri için Google Chrome gerekir. Testler geçici veritabanları kullanır. Gerçek ödeme ve OpenAI çağrıları test kapsamı dışındadır.
+Tarayıcı testleri için Google Chrome gerekir. Testler geçici veritabanları kullanır. Gerçek OpenAI çağrıları test kapsamı dışındadır.
 
 [Kurulum ve sorun giderme](docs/KURULUM.md) · [İşletme kılavuzu](KILAVUZ.md) · [Katkı rehberi](CONTRIBUTING.md) · [Hata bildirin](https://github.com/OlgunAts/menivo/issues)
 

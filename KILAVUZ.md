@@ -25,9 +25,9 @@ Windows'ta **Menivo.cmd** dosyasını çift tıklayın. Sunucu açıkken komut p
 
 - [Panel](http://127.0.0.1:3741/) ilk ziyarette Luna Coffee örnek işletmesini açar.
 - [Müşteri menüsü](http://127.0.0.1:3741/m/luna) genel menüdür. Masa işlemleri için panelde **Masa ve QR kodlar → Masa 1 → Aç** yolunu kullanın.
-- [Kayıt](http://127.0.0.1:3741/kayit) yeni işletme ve 14 günlük deneme oluşturur. Menü adresi küçük Latin harfleri, rakam ve kısa çizgiden oluşur.
-- [Giriş](http://127.0.0.1:3741/giris) ekranından demo kafeyi, demo restoranı veya platform yönetimini seçebilirsiniz. Platformda hesap, süre, paket, destek ve SQLite yedeği bulunur.
-- [Tanıtım sayfası](http://127.0.0.1:3741/tanitim) kayıt ve paketlere bağlanır.
+- [Kayıt](http://127.0.0.1:3741/kayit) süresiz işletme hesabı oluşturur. Menü adresi küçük Latin harfleri, rakam ve kısa çizgiden oluşur.
+- [Giriş](http://127.0.0.1:3741/giris) ekranından demo kafeyi, demo restoranı veya platform yönetimini seçebilirsiniz. Platform yöneticisi işletme ekleyebilir, erişimi elle askıya alabilir veya yeniden açabilir, destek taleplerini yanıtlayabilir ve SQLite yedeği indirebilir.
+- [Tanıtım sayfası](http://127.0.0.1:3741/tanitim) menü özelliklerini tanıtır ve kayıt ekranını açar.
 
 Yerel sürümde bilgisayarı kullanan herkes demo yönetimine erişebilir. Örnek fotoğraflar yapay zekâyla üretildi. Luna'nın ziyaret sayıları, tarifleri, içerik ve alerjen bilgileri temsilidir. Gerçek servis için kullanmayın.
 
@@ -44,18 +44,17 @@ Yerel sürümde bilgisayarı kullanan herkes demo yönetimine erişebilir. Örne
 
 ## Yapılandırma
 
-Geliştirici komutları proje klasöründe çalışır. `npm ci` bağımlılıkları kurar, `npm start` sunucuyu çalıştırır, `npm test` Chrome ile bellek içi ayrı bir veritabanında testleri yürütür. Test için 3749 portu boş olmalıdır. Ürün düzenleme testi için `node editor-test.js`, çok dilli restoran ve mobil görünüm testi için `node mobile-test.js` çalıştırılır.
+Geliştirici komutları proje klasöründe çalışır. `npm ci` bağımlılıkları kurar, `npm start` sunucuyu çalıştırır, `npm test` Chrome ile bellek içi ayrı bir veritabanında testleri yürütür. Test için 3749 portu boş olmalıdır. `npm run test:access` eski ve yeni hesapları 3764 portunda geçici veritabanlarıyla sınar. Ürün düzenleme testi için `node editor-test.js`, çok dilli restoran ve mobil görünüm testi için `node mobile-test.js` çalıştırılır.
 
 `.env.example` dosyasını `.env` olarak kopyalayın. Gerekli satırlardaki # işaretini kaldırıp değerleri girin ve sunucuyu yeniden başlatın. Anahtarları tarayıcıya, paylaşılan dosyalara veya Git'e koymayın.
 
-- **OPENAI_API_KEY** ürün üretimi, reçete önerisi, görsel düzenleme ve PDF/fotoğraf aktarımını açar. Model adları değiştirilebilir. **ENABLE_CHAT=1** Pro ve Premium için ücretli müşteri önerilerini etkinleştirir. Bu işlemler ilgili içerikleri sağlayıcıya gönderir. Maliyet sınırlarını sağlayıcı hesabınızda yönetin. Yerel modda sınırlı tarifler, fotoğraf iyileştirme ve sözcük/fiyat eşleştirmesi vardır.
-- **STRIPE_SECRET** 30 günlük tek seferlik paket satışı açar. Otomatik yenileme yoktur. Ödeme sağlayıcısı hesabının ülke ve para birimi için uygunluğunu kontrol edin. **STRIPE_WEBHOOK_SECRET** ile HTTPS üzerinde /stripe-webhook adresine checkout.session.completed ve checkout.session.async_payment_succeeded olaylarını yönlendirin. Test modunda ödeme ve iptali doğrulayın. Başlangıç paketi 100, diğer paketler 3000 ürüne kadar destekler. Pro ve Premium için farklı özellik kısıtları henüz yok.
+- **OPENAI_API_KEY** ürün üretimi, reçete önerisi, görsel düzenleme ve PDF/fotoğraf aktarımını açar. Model adları değiştirilebilir. **ENABLE_CHAT=1** tüm işletmeler için OpenAI destekli müşteri önerilerini etkinleştirir. Bu işlemler ilgili içerikleri sağlayıcıya gönderir. Maliyet sınırlarını sağlayıcı hesabınızda yönetin. Yerel modda sınırlı tarifler, fotoğraf iyileştirme ve sözcük/fiyat eşleştirmesi vardır.
 - **BASE_URL** sonunda eğik çizgi olmadan herkese açık HTTPS adresidir. Canlı modda **ADMIN_EMAIL** ve en az 12 karakterli benzersiz **ADMIN_PASSWORD** ilk açılışta platform hesabı kurar. Yerel örnek girişleri kapanır. Gerçek bir alan adı ve TLS sonlandıran ters vekil ile 127.0.0.1 üzerindeki Node sunucusuna yönlendirme yapın. Herkese açık adres doğrulanmadan QR baskısı yapmayın. Yerel bağlantılar yalnız bu bilgisayarda çalışır.
 - SQLite verileri data/menivo.db veya canlı modda data/production.db altında, yüklenen görseller data/img içindedir. Platform indirmesi yalnız veritabanını kapsar. Tam yedek için sunucuyu durdurup data klasörünü güvenli bir yere kopyalayın. Geri yüklemeden önce mevcut veriyi ayrıca yedekleyin. Canlı kurulum için temiz bir veri dizini kullanın.
 
 ## Yayına geçiş kontrolü
 
-Bu teslim yerel olarak doğrulandı. Dış API bağlantıları, gerçek tahsilat, yük ve bağımsız güvenlik denetimi, alan adı ve gerçek telefondan QR akışı canlıya geçmeden sınanmalıdır. Menü düzenleme ve kayıt yetkilerini, kişisel veri saklama sürelerini ve herkese açık yapay zekâ maliyetlerini gözden geçirin. Masa adresini bilen herkes talep oluşturabilir. Siparişi servis öncesi masayla teyit edin. Bu sürümde parola kurtarma e-postası ve otomatik faturalama bulunmaz.
+Bu teslim yerel olarak doğrulandı. Dış API bağlantıları, yük ve bağımsız güvenlik denetimi, alan adı ve gerçek telefondan QR akışı canlıya geçmeden sınanmalıdır. Menü düzenleme ve kayıt yetkilerini, kişisel veri saklama sürelerini ve herkese açık yapay zekâ maliyetlerini gözden geçirin. Masa adresini bilen herkes talep oluşturabilir. Siparişi servis öncesi masayla teyit edin. Bu sürümde parola kurtarma e-postası bulunmaz.
 
 ## Porsiyonlar, paylaşım ve bütçe
 

@@ -3,7 +3,7 @@ let url = 'http://127.0.0.1:3741';
 async function online() {
   try {
     const a = await (await fetch(url + '/api/me', { signal: AbortSignal.timeout(1500) })).json();
-    return a.local && !!a.plans;
+    return a.local && a.app === 'menivo';
   } catch {
     return false;
   }

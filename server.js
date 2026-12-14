@@ -19,15 +19,13 @@ if (local && env.HOST && !['127.0.0.1', 'localhost', '::1'].includes(env.HOST))
   throw Error('Dış ağ için BASE_URL gerekli');
 const db = new DatabaseSync(env.DB || (local ? 'data/menivo.db' : 'data/production.db'));
 db.exec(`PRAGMA journal_mode=WAL;
-CREATE TABLE IF NOT EXISTS cafes(slug TEXT PRIMARY KEY,data TEXT,rev INTEGER DEFAULT 1,plan TEXT DEFAULT 'Pro',until INTEGER,blocked INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS cafes(slug TEXT PRIMARY KEY,data TEXT,rev INTEGER DEFAULT 1,blocked INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS users(email TEXT PRIMARY KEY,pass TEXT,role TEXT,slug TEXT);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,email TEXT,expires INTEGER);
 CREATE TABLE IF NOT EXISTS history(slug TEXT,email TEXT,t INTEGER,label TEXT,data TEXT);
 CREATE TABLE IF NOT EXISTS jobs(slug TEXT,t INTEGER,kind TEXT,desk TEXT,body TEXT,status INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS events(slug TEXT,t INTEGER,k TEXT,v TEXT);
-CREATE INDEX IF NOT EXISTS ev ON events(slug,t);
-CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT);
-CREATE TABLE IF NOT EXISTS payments(i TEXT PRIMARY KEY);`);
+CREATE INDEX IF NOT EXISTS ev ON events(slug,t);`);
 const run = (q, ...p) => db.prepare(q).run(...p),
   one = (q, ...p) => db.prepare(q).get(...p),
   all = (q, ...p) => db.prepare(q).all(...p);
@@ -35,10 +33,9 @@ const hash = (pw, s = id()) => s + ':' + crypto.scryptSync(pw, s, 64).toString('
   user = (e, p, r, s) => run('INSERT INTO users VALUES(?,?,?,?)', e, hash(p), r, s);
 const create = (s, n, d = false, kind = 'Kafe') =>
   run(
-    'INSERT INTO cafes(slug,data,until) VALUES(?,?,?)',
+    'INSERT INTO cafes(slug,data) VALUES(?,?)',
     s,
     JSON.stringify(kind === 'Restoran' ? require('./restaurant')(n, d) : seed(n, d)),
-    now() + day * (d ? 3650 : 14),
   );
 if (!local && one("SELECT * FROM users WHERE email='root@menivo.local'"))
   throw Error('Canlı mod için ayrı veritabanı kullanın');
@@ -68,19 +65,15 @@ if (!local && !one("SELECT email FROM users WHERE role='root'")) {
     throw Error('ADMIN_EMAIL ve ADMIN_PASSWORD gerekli');
   user(env.ADMIN_EMAIL.toLowerCase(), env.ADMIN_PASSWORD, 'root', '');
 }
-run(
-  'INSERT OR IGNORE INTO settings VALUES(?,?)',
-  'plans',
-  JSON.stringify({ Başlangıç: 199, Pro: 399, Premium: 699 }),
-);
-const plans = () => JSON.parse(one("SELECT v FROM settings WHERE k='plans'").v);
+// Select only active fields so older databases work without rewriting any records.
+const business = (slug) => one('SELECT slug,data,rev,blocked FROM cafes WHERE slug=?', slug);
 const check = (c, m = 'Geçersiz işlem', status = 400) => {
   if (!c) throw Object.assign(Error(m), { status });
 };
 const cafe = (s) => {
-  const r = one('SELECT * FROM cafes WHERE slug=?', s);
+  const r = business(s);
   check(r, 'Menü bulunamadı', 404);
-  check(!r.blocked && r.until > now(), 'Menü şu anda kapalı', 403);
+  check(!r.blocked, 'Menü yönetici tarafından askıya alındı', 403);
   r.data = JSON.parse(r.data);
   return r;
 };
@@ -134,7 +127,7 @@ const auth =
   (...roles) =>
   (q, r, n) => {
     check(roles.includes(q.u?.role), 'Oturum veya yetki gerekli', 403);
-    if (q.u.role !== 'root' && q.path !== '/api/checkout') cafe(q.u.slug);
+    if (q.u.role !== 'root') cafe(q.u.slug);
     n();
   };
 const owner = auth('owner'),
@@ -189,10 +182,10 @@ post('logout', (q, r) => {
 });
 app.get('/api/me', (q, r) => {
   const u = q.u,
-    o = { local, u, base, plans: plans(), ai: !!env.OPENAI_API_KEY, pay: !!env.STRIPE_SECRET };
+    o = { app: 'menivo', local, u, base, ai: !!env.OPENAI_API_KEY };
   if (u && u.role !== 'root') {
-    const c = one('SELECT * FROM cafes WHERE slug=?', u.slug);
-    if (c.blocked || c.until <= now()) o.closed = true;
+    const c = business(u.slug);
+    if (c.blocked) o.closed = true;
     else {
       o.c = c;
       o.c.data = JSON.parse(c.data);
@@ -295,7 +288,6 @@ post('save', editor, ({ u, body: b }, r) => {
     ),
     'Yayın için ürün bilgilerini doğrulayın',
   );
-  check(d.products.length <= (c.plan === 'Başlangıç' ? 100 : 3000), 'Ürün sınırına ulaşıldı');
   check(
     d.products.every(
       (p) =>
@@ -429,13 +421,9 @@ app.get('/api/qr', staff, async ({ u, query }, r) => {
 });
 post('platform', root, ({ body: b }, r) => {
   if (b.signup) register(b);
-  if (b.plans) {
-    check(Object.keys(plans()).every((k) => +b.plans[k] > 0));
-    run("UPDATE settings SET v=? WHERE k='plans'", JSON.stringify(b.plans));
-  }
   if (b.change) {
-    check(Object.hasOwn(plans(), b.plan));
-    run('UPDATE cafes SET plan=?,until=?,blocked=? WHERE slug=?', b.plan, b.until, +!!b.blocked, b.slug);
+    check(typeof b.blocked === 'boolean');
+    run('UPDATE cafes SET blocked=? WHERE slug=?', Number(b.blocked), b.slug);
   }
   if (b.reply)
     run(
@@ -445,7 +433,7 @@ post('platform', root, ({ body: b }, r) => {
     );
   r.json({
     cafes: all(
-      "SELECT slug,plan,until,blocked,json_extract(data,'$.name') AS name,(SELECT email FROM users WHERE users.slug=cafes.slug AND role='owner') AS email FROM cafes",
+      "SELECT slug,blocked,json_extract(data,'$.name') AS name,(SELECT email FROM users WHERE users.slug=cafes.slug AND role='owner') AS email FROM cafes",
     ),
     tickets: all("SELECT rowid as id,* FROM jobs WHERE kind='Destek' ORDER BY t DESC LIMIT 100"),
   });
@@ -467,18 +455,12 @@ app.get('/api/backup', root, async (q, r) => {
 require('./ballot')({ db, run, one, app, post, editor, cafe, check, limited, local });
 require('./translations')({ app, one, run, cafe, check, limited });
 require('./services')({
-  db,
   post,
   app,
-  owner,
   editor,
   check,
   env,
-  base,
-  plans,
   cafe,
-  run,
-  one,
   limited,
   sharp,
   id,

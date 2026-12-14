@@ -1,5 +1,14 @@
 # Sürüm geçmişi
 
+## 1.1.0
+
+- Yeni ve mevcut işletmeler için deneme süresi, abonelik, ücretli paket ve ürün sayısı kotaları kaldırıldı.
+- Daha önce süresi dolan işletmeler aynı veritabanıyla yeniden kullanılabilir. Yöneticinin elle askıya aldığı hesaplar korunur.
+- Tanıtım, kayıt, ayarlar ve platform ekranları sadeleştirildi. İşletme paketi ödemeleri ve Stripe bağlantısı kaldırıldı.
+- Yeni kurulum ve eski veritabanı uyumluluğu için `npm run test:access` eklendi.
+
+[Güncelleme adımlarını okuyun](docs/KURULUM.md).
+
 ## 1.0.0
 
 Menivo’nun ilk herkese açık sürümü.

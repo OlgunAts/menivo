@@ -175,19 +175,8 @@ const { chromium } = require('playwright'),
     await guest.keyboard.press('Escape');
     await guest.selectOption('select', 'en');
     await guest.waitForSelector('input[placeholder="Search…"]');
-    const info = async () => (await (await page.request.get(base + '/api/me')).json()).c;
-    const before = await info();
-    process.env.STRIPE_SECRET = 'test';
     process.env.OPENAI_API_KEY = 'test';
-    const mockUrl = 'https://checkout.stripe.com/test';
     global.fetch = async (url) => {
-      if (url.startsWith('https://api.stripe.com/'))
-        return Response.json({
-          id: 'cs_test',
-          url: mockUrl,
-          payment_status: 'paid',
-          metadata: { slug: 'luna', plan: 'Premium' },
-        });
       if (url === 'https://api.openai.com/v1/responses')
         return Response.json({
           output: [
@@ -208,13 +197,6 @@ const { chromium } = require('playwright'),
         });
       throw Error('Unexpected network request');
     };
-    assert.equal((await (await post(page, 'checkout', { plan: 'Premium' })).json()).url, mockUrl);
-    for (let i = 0; i < 2; i++)
-      assert.equal(
-        (await page.request.get(base + '/api/paid?session=cs_test', { maxRedirects: 0 })).status(),
-        302,
-      );
-    assert.equal((await info()).until, before.until + 2592000000);
     await page.goto(base + '/admin#products');
     await click(page, 'Ürün ekle');
     await page.fill('dialog [name=name]', 'Espresso');
@@ -227,9 +209,21 @@ const { chromium } = require('playwright'),
     await page.goto(base + '/admin');
     await page.waitForSelector('.dashboard');
     assert.match(await page.innerText('body'), /3 işletme/);
+    await page.locator('.item button').first().click();
+    assert.equal(await page.locator('dialog input[type=date]').count(), 0);
+    await page.check('dialog [name=blocked]');
+    await page.click('dialog button[type=submit]');
+    await page.locator('.item').filter({ hasText: 'Askıda' }).first().waitFor();
+    await page.locator('.item button').first().click();
+    await page.uncheck('dialog [name=blocked]');
+    await page.click('dialog button[type=submit]');
+    await page.waitForSelector('dialog', { state: 'hidden' });
+    await page.goto(base + '/tanitim');
+    await click(page, 'Menümü oluştur');
+    await page.getByText('İşletmemi oluştur', { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     console.log(
-      'OK · panel, menü, sipariş, yetki, geçmiş, Excel, tema, dil, yerel asistan, platform, simüle AI ve ödeme',
+      'OK · panel, menü, sipariş, yetki, geçmiş, Excel, tema, dil, yerel asistan, platform, simüle AI',
     );
   } finally {
     await browser.close();

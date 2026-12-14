@@ -27,7 +27,7 @@ Open [the dashboard](http://127.0.0.1:3741/). SQLite is built into the supported
 
 - Browse [Luna Coffee](http://127.0.0.1:3741/m/luna) or [Sofra Lokantası](http://127.0.0.1:3741/m/sofra).
 - To try an order, open [the sign-in page](http://127.0.0.1:3741/giris), choose **Demo restoran**, open **Masa ve QR kodlar** and follow a table link. Add an item and send the order. Check **Servis ve siparişler** in the dashboard. General menu links are for browsing.
-- To start with an empty menu, [register a business](http://127.0.0.1:3741/kayit). Choose **Kafe** or **Restoran**. The built-in account management assigns a 14-day period to new businesses. On your own installation you can change the expiry date under **Platform → Düzenle → Bitiş** without Stripe.
+- To start with an empty menu, [register a business](http://127.0.0.1:3741/kayit). Choose **Kafe** or **Restoran**. Self-hosted accounts have no expiry, subscription, product-count quota or paid feature tiers. Upgrading restores access for previously expired businesses while preserving manual suspensions.
 
 ## Features and data
 
@@ -45,10 +45,10 @@ Use **Ayarlar → Menü dilleri** to select guest languages. Bergamot runs on th
 4. Review public signup, access controls, data retention and operating limits before deployment. A table link allows requests from anyone holding the link. Test each QR code on a real phone before printing.
 5. Stop the server before backing up the complete `data/` directory. This includes `menivo.db` for local use, `production.db` for production and `img/` for uploads. Back up any custom `DB` path and secrets separately. The platform's SQLite export excludes photos.
 
-Optional OpenAI features include product drafting, recipe suggestions, image editing and PDF or image imports. These may send content to an external provider and incur charges. Stripe is for 30-day business plans only. Guest orders do not collect payment. See the [configuration guide in Turkish](docs/KURULUM.md) for details.
+Optional OpenAI features include product drafting, recipe suggestions, image editing and PDF or image imports. These may send content to an external provider and incur charges. Guest orders do not collect payment. See the [configuration guide in Turkish](docs/KURULUM.md) for details.
 
 ## Tests and license
 
-With Google Chrome installed, run `npm run test:all` for model preparation, admin, product editor and mobile browser tests. Tests use temporary databases. Payment and AI responses are simulated. Real-device testing and an independent production security review are outside this test suite.
+With Google Chrome installed, run `npm run test:all` for model preparation, access and upgrade checks, admin, product editor and mobile browser tests. Tests use temporary databases. OpenAI responses are simulated. Real-device testing and an independent production security review are outside this test suite.
 
 [ISC license](LICENSE). Third-party packages and separately downloaded translation models retain their respective licenses.

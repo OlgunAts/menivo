@@ -32,9 +32,7 @@ async function platform(data = {}) {
               ' · ' +
               esc(c.slug) +
               '</small></div>' +
-              esc(c.plan) +
-              ' · ' +
-              (c.blocked ? 'Askıda' : date(c.until)) +
+              (c.blocked ? 'Askıda' : 'Aktif') +
               btn('Düzenle', 'editCafe(' + i + ')', 'pencil'),
             'item',
           ),
@@ -42,38 +40,27 @@ async function platform(data = {}) {
         .join(''),
       'panel',
     ) +
-    pair(
-      wrap(
-        '<h2>Paket ücretleri</h2><form onsubmit="event.preventDefault();api(\'platform\',{plans:obj(this)}).then(boot)">' +
-          Object.entries(me.plans)
-            .map(([k, v]) => field(k, k, v, 'number', 'min="1" required'))
-            .join('') +
-          btn('Kaydet', '', 'save', 'primary') +
-          '</form>',
-        'panel',
-      ),
-      wrap(
-        '<h2>Destek talepleri</h2>' +
-          tickets
-            .map(
-              (j) =>
-                '<p>' +
-                esc(j.slug) +
-                ' · ' +
-                esc(j.body) +
-                '</p>' +
-                (j.status === 2
-                  ? '✓'
-                  : '<form onsubmit="event.preventDefault();platform({reply:this.elements.reply.value,id:' +
-                    j.id +
-                    '})">' +
-                    field('Yanıt', 'reply', '', 'text', 'required') +
-                    btn('Gönder', '', 'send') +
-                    '</form>'),
-            )
-            .join(''),
-        'panel',
-      ),
+    wrap(
+      '<h2>Destek talepleri</h2>' +
+        tickets
+          .map(
+            (j) =>
+              '<p>' +
+              esc(j.slug) +
+              ' · ' +
+              esc(j.body) +
+              '</p>' +
+              (j.status === 2
+                ? '✓'
+                : '<form onsubmit="event.preventDefault();platform({reply:this.elements.reply.value,id:' +
+                  j.id +
+                  '})">' +
+                  field('Yanıt', 'reply', '', 'text', 'required') +
+                  btn('Gönder', '', 'send') +
+                  '</form>'),
+          )
+          .join(''),
+      'panel',
     ) +
     '</div>';
 }
@@ -81,11 +68,10 @@ function editCafe(i) {
   let c = platformData.cafes[i];
   dialog(
     esc(c.name),
-    '<form onsubmit="event.preventDefault();platform({...obj(this),change:true,slug:' +
+    '<form onsubmit="event.preventDefault();platform({change:true,blocked:this.elements.blocked.checked,slug:' +
       key(c.slug) +
-      ',until:new Date(this.elements.end.value).getTime()+75600000})">' +
-      select('Paket', 'plan', c.plan, Object.keys(me.plans)) +
-      field('Bitiş', 'end', new Date(c.until - 1).toISOString().slice(0, 10), 'date', 'required') +
+      '})">' +
+      '<p>Askıya alınan işletmenin menüsü ve paneli, yeniden etkinleştirene kadar kapalı kalır.</p>' +
       tick('Askıya al', 'blocked', c.blocked) +
       btn('Kaydet', '', 'save', 'primary') +
       '</form>',
@@ -108,7 +94,7 @@ function landing() {
   app.innerHTML =
     '<div class="dashboard">' +
     wrap(logo + '<a class="button" href="/giris">Giriş yap</a>', 'between') +
-    '<div class="hero landing"><h1>Bir fotoğrafla başlayan<br> akıllı menünüz.</h1><p>Kafe veya restoranınız için ürünleri Türkçe ekleyin. Menivo menünüzü seçtiğiniz dillere çevirsin. Tek QR kodla paylaşın.</p><a class="button lime" href="/kayit">14 gün ücretsiz deneyin</a></div>' +
+    '<div class="hero landing"><h1>Bir fotoğrafla başlayan<br> akıllı menünüz.</h1><p>Kafe veya restoranınız için ürünleri Türkçe ekleyin. Menivo menünüzü seçtiğiniz dillere çevirsin. Tek QR kodla paylaşın.</p><a class="button lime" href="/kayit">Menümü oluştur</a></div>' +
     wrap(
       ['Düzenle', 'Paylaş', 'Takip et']
         .map((l, i) =>
@@ -129,28 +115,7 @@ function landing() {
         .join(''),
       'auto',
     ) +
-    billingLanding() +
     '</div>';
-}
-function billingLanding() {
-  return (
-    heading('Paketler') +
-    wrap(
-      Object.entries(me.plans)
-        .map(([k, v]) =>
-          wrap(
-            '<h2>' +
-              k +
-              '</h2><p>' +
-              money(v) +
-              ' / 30 gün</p><a class="more" href="/kayit">Başla →</a>',
-            'panel',
-          ),
-        )
-        .join(''),
-      'auto',
-    )
-  );
 }
 async function boot() {
   clearInterval(interval);
@@ -175,8 +140,7 @@ async function boot() {
   if (U.role === 'root') return platform();
   if (me.closed) {
     app.innerHTML = wrap(
-      '<h1>Menü erişimi kapalı</h1><p>İşletme yöneticinizle iletişime geçin.</p>' +
-        (owner() ? billing() : '') +
+      '<h1>İşletme askıya alındı</h1><p>Platform yöneticinizle iletişime geçin.</p>' +
         btn('Çıkış', 'logout()'),
       'auth',
     );

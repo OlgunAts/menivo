@@ -1,20 +1,4 @@
-module.exports = ({
-  db,
-  post,
-  app,
-  owner,
-  editor,
-  check,
-  env,
-  base,
-  plans,
-  cafe,
-  run,
-  one,
-  limited,
-  sharp,
-  id,
-}) => {
+module.exports = ({ post, app, editor, check, env, cafe, limited, sharp, id }) => {
   const multer = require('multer')({ limits: { fileSize: 10 * 1024 * 1024, files: 1 } }).single('file');
   const photo = (b) =>
     sharp(b, { limitInputPixels: 40000000 })
@@ -160,85 +144,11 @@ module.exports = ({
       list = c.data.products
         .filter((p) => !p.hidden && !p.out)
         .map(({ id, name, price, desc, tags }) => ({ id, name, price, desc, tags }));
-    if (c.plan === 'Başlangıç' || env.ENABLE_CHAT !== '1' || !env.OPENAI_API_KEY) return r.json(null);
+    if (env.ENABLE_CHAT !== '1' || !env.OPENAI_API_KEY) return r.json(null);
     const answer = await ai(
       'Return {ids:[]} with up to 3 relevant product IDs respecting budget. Never recommend for allergy or medical needs.',
       [{ type: 'input_text', text: JSON.stringify({ list, query: b.query.slice(0, 300) }) }],
     );
     r.json({ ids: list.filter((p) => answer.ids.includes(p.id)).map((p) => p.id) });
-  });
-  async function stripe(path, data) {
-    check(env.STRIPE_SECRET, 'Ödeme bağlantısı kurulmamış');
-    const res = await fetch('https://api.stripe.com/v1/checkout/sessions' + path, {
-      method: data ? 'POST' : 'GET',
-      headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET },
-      body: data && new URLSearchParams(data),
-    });
-    check(res.ok, 'Ödeme sağlayıcısı işlemi reddetti');
-    return res.json();
-  }
-  post('checkout', owner, async ({ u, body: b }, r) => {
-    check(Object.hasOwn(plans(), b.plan));
-    const s = await stripe('', {
-      mode: 'payment',
-      'metadata[slug]': u.slug,
-      'metadata[plan]': b.plan,
-      'line_items[0][price_data][currency]': 'try',
-      'line_items[0][price_data][product_data][name]': 'Menivo 30 gün ' + b.plan,
-      'line_items[0][price_data][unit_amount]': Math.round(plans()[b.plan] * 100),
-      'line_items[0][quantity]': 1,
-      success_url: base + '/api/paid?session={CHECKOUT_SESSION_ID}',
-      cancel_url: base + '/admin#account',
-    });
-    r.json({ url: s.url });
-  });
-  function credit(s) {
-    check(s.payment_status === 'paid' && s.metadata.slug && Object.hasOwn(plans(), s.metadata.plan));
-    if (!one('SELECT i FROM payments WHERE i=?', s.id)) {
-      db.exec('BEGIN');
-      try {
-        run('INSERT INTO payments VALUES(?)', s.id);
-        run(
-          'UPDATE cafes SET until=max(until,?)+2592000000,plan=? WHERE slug=?',
-          Date.now(),
-          s.metadata.plan,
-          s.metadata.slug,
-        );
-        db.exec('COMMIT');
-      } catch (e) {
-        db.exec('ROLLBACK');
-        throw e;
-      }
-    }
-  }
-  app.post('/stripe-webhook', require('express').raw({ type: 'application/json' }), async (q, r) => {
-    const crypto = require('node:crypto'),
-      parts = (q.get('stripe-signature') || '').split(','),
-      time = parts.find((x) => x.startsWith('t='))?.slice(2);
-    check(env.STRIPE_WEBHOOK_SECRET && Math.abs(Date.now() / 1000 - Number(time)) < 300);
-    const sig = crypto
-      .createHmac('sha256', env.STRIPE_WEBHOOK_SECRET)
-      .update(time + '.')
-      .update(q.body)
-      .digest('hex');
-    check(
-      parts.some(
-        (x) =>
-          /^v1=[a-f0-9]{64}$/.test(x) &&
-          crypto.timingSafeEqual(Buffer.from(x.slice(3)), Buffer.from(sig)),
-      ),
-    );
-    const e = JSON.parse(q.body);
-    if (
-      ['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(e.type) &&
-      e.data.object.payment_status === 'paid'
-    )
-      credit(await stripe('/' + e.data.object.id));
-    r.json({ ok: true });
-  });
-  app.get('/api/paid', async (q, r) => {
-    check(/^cs_[\w]+$/.test(q.query.session));
-    credit(await stripe('/' + q.query.session));
-    r.redirect('/admin#account');
   });
 };

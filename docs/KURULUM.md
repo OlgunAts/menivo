@@ -33,7 +33,7 @@ Windows PowerShell betik çalıştırmayı engelliyorsa `npm.cmd ci` ve `npm.cmd
 - [Giriş ekranından](http://127.0.0.1:3741/giris) **Demo restoran** seçin. **Masa ve QR kodlar** bölümünde ilk masayı açın. Müşteri sekmesinde bir yemek seçip sepete ekleyin. Mutfak notu yazıp sipariş verin. Yönetici sekmesinde **Servis ve siparişler** ekranını kontrol edin.
 - **Ayarlar → Menü dilleri** üzerinden dilleri kaydedin. Müşteri menüsünü yenileyip üstteki listeden bir dil seçin.
 - Kendi ürünlerinizi ayrı tutmak için [yeni işletme kaydı](http://127.0.0.1:3741/kayit) açın. Kafe ve restoran seçenekleri vardır. İşletmenin menü adresi `/m/işletme-kodu` şeklindedir. Adres kodunda 3–40 küçük Latin harfi, rakam ve kısa çizgi kullanılabilir.
-- Yeni hesaplara uygulama içinde 14 günlük süre tanımlanır. Kendi kurulumunuzda **Platform → Düzenle → Bitiş** ile erişim süresini değiştirebilirsiniz. Bunun için Stripe gerekmez.
+- Hesaplar süresiz açılır. Ürün sayısı kotası, ücretli paket veya aktivasyon bulunmaz. Sunucu kapasitesi, dosya boyutu ve istek sıklığı gibi teknik sınırlar geçerlidir.
 
 ### Çeviri dosyaları
 
@@ -62,10 +62,9 @@ Bu isteğe bağlı komut her hedef dil için örnek bir cümle çevirir. Özelli
 | `DB` | Özel SQLite yolu. Varsayılan demo ve canlı dosyaları ayrıdır. Aynı dosyayı iki ortamda kullanmayın. |
 | `OPENAI_API_KEY` | İsteğe bağlı ürün ve reçete önerileri, fotoğraf işleme, PDF veya görsel aktarımı. |
 | `OPENAI_MODEL`, `IMAGE_MODEL` | İsteğe bağlı metin ve görsel modeli seçimi. |
-| `ENABLE_CHAT` | `1` ve API anahtarı birlikte ayarlanırsa Pro ve Premium için dış hizmetten menü önerileri açılır. |
-| `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | İsteğe bağlı işletme paketi ödemesi ve olay imzası doğrulaması. |
+| `ENABLE_CHAT` | `1` ve API anahtarı birlikte ayarlanırsa tüm işletmeler için dış hizmetten menü önerileri açılır. |
 
-OpenAI özelliklerini açtığınızda kullanılan işleve göre metinler, yüklenen dosyalar veya müşteri sorgusu ilgili sağlayıcıya gönderilebilir ve maliyet oluşabilir. Stripe, uygulama içindeki işletme paketleri için tek seferlik 30 günlük ödeme sunar. Masadaki müşterinin yemeğini tahsil etmez. Ayrıntılar [kullanım kılavuzundadır](../KILAVUZ.md).
+OpenAI özelliklerini açtığınızda kullanılan işleve göre metinler, yüklenen dosyalar veya müşteri sorgusu ilgili sağlayıcıya gönderilebilir ve maliyet oluşabilir. Ayrıntılar [kullanım kılavuzundadır](../KILAVUZ.md).
 
 ## İnternete açmadan önce
 
@@ -79,6 +78,8 @@ OpenAI özelliklerini açtığınızda kullanılan işleve göre metinler, yükl
 6. Bir masa bağlantısı o masaya istek gönderme yetkisi taşır. Açık belgelerde veya hata raporlarında masa kodu paylaşmayın. Kişisel veri saklama, yedekleme, kayıt erişimi, kullanım sınırları ve dış servislerin ücretleri için kendi işletim planınızı oluşturun.
 
 ### Yedekleme ve sürüm yükseltme
+
+**1.0 sürümünden geçişte** eski bitiş tarihleri ve paket alanları yok sayılır. Herhangi bir SQL komutu veya hesap yenileme işlemi gerekmez. Yönetici tarafından elle askıya alınan hesapların durumu korunur. Önceki sürümde Stripe etkinleştirdiyseniz eski `/stripe-webhook` hedefini sağlayıcı panelinden devre dışı bırakın ve artık kullanılmayan anahtarları yapılandırmanızdan çıkartın. Menivo artık işletme paketi satışı veya ödeme bildirimi işlemez.
 
 Sunucuyu durdurun. Tüm `data/` klasörünü ve varsa özel `DB` yolunu güvenli bir yerde yedekleyin. `.env` dosyasını ayrıca, erişimi sınırlı biçimde saklayın. Platformdan indirilen SQLite yedeği fotoğrafları kapsamaz. Dosya yolları şöyledir.
 
@@ -99,5 +100,5 @@ Yeni sürümü ayrı klasöre çıkartın. `npm ci` çalıştırın. Sunucu kapa
 | `EADDRINUSE` | Aynı uygulama çalışıyorsa mevcut sekmeyi açın. Farklı kurulumlar için `PORT` değerini değiştirin. |
 | Çeviri eksik | Dilin seçili olduğunu doğrulayın. Terminalde `npm run models` çalıştırın ve indirme hatalarını kontrol edin. |
 | Menü görünüyor, sipariş düğmesi yok | Genel bağlantı yerine doğru masanın bağlantısını açın. |
-| Chrome testi başlatılamıyor | Google Chrome'u kurun. Testler 3749, 3753 ve 3758 portlarını kullanır. |
+| Chrome testi başlatılamıyor | Google Chrome'u kurun. Testler 3749, 3753, 3758 ve 3764 portlarını kullanır. |
 | `npm ci` hata veriyor | ZIP'in tamamını açtığınızı, kilit dosyasını ve npm bağlantısını kontrol edin. Kurulum sürerken uygulamayı başlatmayın. |

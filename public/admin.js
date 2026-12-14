@@ -54,14 +54,6 @@ function shell() {
       )
       .join('') +
     '</nav><div class="sidebottom">' +
-    (owner()
-      ? '<a class="upgrade" href="#account">' +
-        icon('crown') +
-        esc(me.c.plan) +
-        ' paket ' +
-        icon('chevron-right', 16) +
-        '</a>'
-      : '') +
     btn('Çıkış yap', 'logout()', 'log-out', 'bare') +
     '</div></aside><div class="work"><header>' +
     wrap(
@@ -479,29 +471,6 @@ async function member(b) {
   closeM();
   await boot();
 }
-function billing() {
-  return wrap(
-    '<h2>Paketler · 30 gün</h2>' +
-      Object.entries(me.plans)
-        .map(([plan, v]) =>
-          wrap(
-            '<b>' +
-              esc(plan) +
-              ' · ' +
-              money(v) +
-              '</b>' +
-              (me.pay ? btn('Satın al', 'checkout(' + key(plan) + ')', 'credit-card') : ' '),
-            'item between',
-          ),
-        )
-        .join('') +
-      (!me.pay ? '<p>Çevrimiçi ödeme yapılandırılmadı.</p>' : ''),
-    'panel',
-  );
-}
-async function checkout(plan) {
-  location.href = (await api('checkout', { plan })).url;
-}
 function account() {
   return (
     heading('Ayarlar') +
@@ -519,11 +488,6 @@ function account() {
           btn('Kaydet', '', 'save', 'primary') +
           '</form>',
         'panel',
-      ),
-      wrap(
-        wrap('<h2>' + esc(me.c.plan) + ' · ' + date(me.c.until) + ' tarihine kadar</h2>', 'panel') +
-          billing(),
-        'stack',
       ),
       wrap(
         '<h2>Değişiklik geçmişi</h2><p>Geri yükleme, menüyü seçilen işlemden önceki haline getirir.</p>' +
@@ -552,17 +516,17 @@ function account() {
             .join(''),
         'panel',
       ),
-      wrap(
-        '<h2>Destek</h2><form onsubmit="event.preventDefault();api(\'support\',obj(this)).then(boot)">' +
-          field('Mesaj', 'msg', '', 'area', 'required') +
-          btn('Gönder', '', 'send', 'primary') +
-          '</form>' +
-          jobs
-            .filter((j) => j.kind === 'Destek')
-            .map((j) => '<p>' + esc(j.body) + '</p>')
-            .join(''),
-        'panel',
-      ),
+    ) +
+    wrap(
+      '<h2>Destek</h2><form onsubmit="event.preventDefault();api(\'support\',obj(this)).then(boot)">' +
+        field('Mesaj', 'msg', '', 'area', 'required') +
+        btn('Gönder', '', 'send', 'primary') +
+        '</form>' +
+        jobs
+          .filter((j) => j.kind === 'Destek')
+          .map((j) => '<p>' + esc(j.body) + '</p>')
+          .join(''),
+      'panel',
     )
   );
 }

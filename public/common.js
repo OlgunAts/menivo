@@ -205,7 +205,7 @@ function auth(sign = false) {
       : '') +
     field('E-posta', 'email', '', 'email', 'required') +
     field('Parola', 'pw', '', 'password', 'minlength="10" required placeholder="En az 10 karakter"') +
-    btn(sign ? '14 gün ücretsiz başla' : 'Giriş yap', '', 'arrow-right', 'primary fill') +
+    btn(sign ? 'İşletmemi oluştur' : 'Giriş yap', '', 'arrow-right', 'primary fill') +
     btn(sign ? 'Zaten hesabım var' : 'Yeni işletme oluştur', 'auth(' + !sign + ')', '', 'bare fill') +
     (me.local
       ? wrap(

@@ -277,8 +277,7 @@ nav small {
   text-transform: uppercase;
   color: #89958f;
 }
-nav a,
-.sidebottom a {
+nav a {
   font-weight: 660;
   color: #53615c;
   padding: 12px 14px;
@@ -287,8 +286,7 @@ nav a,
   margin: 3px 0;
   font-size: 13.5px;
 }
-nav a:hover,
-.sidebottom a {
+nav a:hover {
   background: #f3f7f4;
 }
 nav a.on {
@@ -315,9 +313,6 @@ em:empty {
 }
 .sidebottom button {
   margin: 7px;
-}
-.upgrade i:last-child {
-  margin-left: auto;
 }
 .work {
   margin-left: 240px;
